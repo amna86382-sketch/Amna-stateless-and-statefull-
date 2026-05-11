@@ -1,0 +1,81 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MyApp());
+}
+
+// Main App
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: DemoScreen(),
+    );
+  }
+}
+
+// Stateful Widget
+class DemoScreen extends StatefulWidget {
+  @override
+  _DemoScreenState createState() => _DemoScreenState();
+}
+
+class _DemoScreenState extends State<DemoScreen> {
+
+  int counter = 0;
+
+  void increaseCounter() {
+    setState(() {
+      counter++;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+
+      appBar: AppBar(
+        title: Text("Stateless & Stateful Widget"),
+      ),
+
+      body: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+
+          // Stateless Widget
+          SimpleText(),
+
+          SizedBox(height: 30),
+
+          // Stateful Data
+          Text(
+            "Counter: $counter",
+            style: TextStyle(fontSize: 24),
+          ),
+
+          SizedBox(height: 20),
+
+          ElevatedButton(
+            onPressed: increaseCounter,
+            child: Text("Increase Counter"),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// Stateless Widget
+class SimpleText extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      "This is Stateless Widget",
+      style: TextStyle(
+        fontSize: 26,
+        fontWeight: FontWeight.bold,
+      ),
+    );
+  }
+}
